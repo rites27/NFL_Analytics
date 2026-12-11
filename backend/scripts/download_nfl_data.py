@@ -573,7 +573,7 @@ def main(argv: list[str] | None = None) -> int:
             save_manifest(manifest_path, manifest)
             print(f"  [FAILED] {target.key}: {exc}")
 
-    report = build_report(build_targets(include_2026=include_2026), manifest, raw_dir)
+    report = build_report(targets, manifest, raw_dir)
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     print("\n=== Download Summary ===")
