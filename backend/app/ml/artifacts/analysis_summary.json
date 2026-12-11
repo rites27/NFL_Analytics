@@ -1,0 +1,171 @@
+{
+  "seasons_covered": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "season_trends": [
+    {
+      "season": 2015,
+      "games_played": 256,
+      "avg_total_points": 45.62,
+      "avg_team_passing_yards": 259.16,
+      "avg_team_rushing_yards": 108.84
+    },
+    {
+      "season": 2016,
+      "games_played": 256,
+      "avg_total_points": 45.55,
+      "avg_team_passing_yards": 255.59,
+      "avg_team_rushing_yards": 108.91
+    },
+    {
+      "season": 2017,
+      "games_played": 256,
+      "avg_total_points": 43.44,
+      "avg_team_passing_yards": 239.58,
+      "avg_team_rushing_yards": 109.71
+    },
+    {
+      "season": 2018,
+      "games_played": 256,
+      "avg_total_points": 46.69,
+      "avg_team_passing_yards": 254.37,
+      "avg_team_rushing_yards": 114.44
+    },
+    {
+      "season": 2019,
+      "games_played": 256,
+      "avg_total_points": 45.62,
+      "avg_team_passing_yards": 251.78,
+      "avg_team_rushing_yards": 112.9
+    },
+    {
+      "season": 2020,
+      "games_played": 256,
+      "avg_total_points": 49.58,
+      "avg_team_passing_yards": 254.88,
+      "avg_team_rushing_yards": 118.88
+    },
+    {
+      "season": 2021,
+      "games_played": 272,
+      "avg_total_points": 45.96,
+      "avg_team_passing_yards": 244.12,
+      "avg_team_rushing_yards": 115.25
+    },
+    {
+      "season": 2022,
+      "games_played": 271,
+      "avg_total_points": 43.76,
+      "avg_team_passing_yards": 234.38,
+      "avg_team_rushing_yards": 121.58
+    },
+    {
+      "season": 2023,
+      "games_played": 272,
+      "avg_total_points": 43.54,
+      "avg_team_passing_yards": 236.34,
+      "avg_team_rushing_yards": 112.66
+    },
+    {
+      "season": 2024,
+      "games_played": 272,
+      "avg_total_points": 45.82,
+      "avg_team_passing_yards": 233.5,
+      "avg_team_rushing_yards": 119.81
+    },
+    {
+      "season": 2025,
+      "games_played": 272,
+      "avg_total_points": 46.03,
+      "avg_team_passing_yards": 225.02,
+      "avg_team_rushing_yards": 116.94
+    }
+  ],
+  "venue_comparison": {
+    "completed_reg_games": 2895,
+    "home_wins": 1575,
+    "away_wins": 1310,
+    "ties": 10,
+    "home_win_rate": 0.5458,
+    "away_win_rate": 0.4542,
+    "indoor_games": 821,
+    "indoor_avg_total_points": 47.77,
+    "outdoor_games": 2074,
+    "outdoor_avg_total_points": 44.72
+  },
+  "position_analytics": {
+    "QB": {
+      "sample_description": "QB REG games with attempts > 0",
+      "passing_yards_dist": {
+        "count": 6564,
+        "mean": 214.45,
+        "median": 223.0,
+        "std": 98.27,
+        "p25": 159.75,
+        "p75": 280.0
+      },
+      "yards_per_attempt": 7.14,
+      "td_pct": 4.45,
+      "int_pct": 2.29,
+      "completion_pct": 64.09
+    },
+    "RB": {
+      "sample_description": "RB REG games with carries > 0",
+      "rushing_yards_dist": {
+        "count": 14263,
+        "mean": 37.89,
+        "median": 28.0,
+        "std": 36.2,
+        "p25": 9.0,
+        "p75": 57.0
+      },
+      "yards_per_carry": 4.25
+    },
+    "WR": {
+      "sample_description": "WR REG games with targets > 0",
+      "receiving_yards_dist": {
+        "count": 22420,
+        "mean": 39.74,
+        "median": 30.0,
+        "std": 36.75,
+        "p25": 11.0,
+        "p75": 59.0
+      },
+      "yards_per_target": 7.92,
+      "yards_per_reception": 12.74,
+      "catch_rate_pct": 62.13
+    },
+    "TE": {
+      "sample_description": "TE REG games with targets > 0",
+      "receiving_yards_dist": {
+        "count": 11500,
+        "mean": 26.15,
+        "median": 18.0,
+        "std": 26.59,
+        "p25": 7.0,
+        "p75": 38.0
+      },
+      "yards_per_target": 7.3,
+      "yards_per_reception": 10.67,
+      "catch_rate_pct": 68.44
+    }
+  },
+  "formulas": {
+    "td_pct": "(passing_tds / attempts) * 100 when attempts > 0 else None",
+    "int_pct": "(passing_interceptions / attempts) * 100 when attempts > 0 else None",
+    "catch_rate_pct": "(receptions / targets) * 100 when targets > 0 else None",
+    "home_win_rate": "(home_wins + 0.5 * ties) / completed_reg_games",
+    "indoor_categories": "indoor = roof in ('dome', 'closed'); outdoor = roof in ('outdoors', 'open')"
+  },
+  "generated_at": "2026-12-09T08:27:08.326327+00:00"
+}

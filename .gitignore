@@ -1,0 +1,44 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+backend/.venv/
+.venv/
+
+# Environment variables & secrets
+.env
+backend/.env
+frontend/.env
+*.env.local
+
+# Local database, raw datasets, and cache files
+backend/data/
+backend/tests
+*.db
+*.sqlite
+*.sqlite3
+
+# Offline inspection outputs & temporary logs
+backend/scripts/inspect_output.txt
+*.log
+*.tmp
+
+# Node / Frontend build outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+DATA_SOURCES.md
+DEPLOYMENT.md
+IMPLEMENTATION_STATUS.md
+LOCAL_SETUP.md
+PROJECT_PLAN.md
+README.md

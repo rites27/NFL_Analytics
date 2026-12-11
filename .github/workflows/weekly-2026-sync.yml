@@ -1,0 +1,100 @@
+name: Weekly 2026 NFL Data & Prediction Sync
+
+on:
+  schedule:
+    # Run every Tuesday at 12:00 UTC after Monday Night Football and NFLverse updates.
+    - cron: "0 12 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: nfl-weekly-2026-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync-2026-and-predictions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: backend
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12.5
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.5"
+          cache: "pip"
+          cache-dependency-path: "backend/requirements*.txt"
+
+      - name: Install offline sync & ML dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-offline.txt
+
+      - name: Verify DATABASE_URL secret is configured
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "ERROR: DATABASE_URL secret is not configured."
+            exit 1
+          fi
+
+      - name: Download latest live & 2026 NFLverse Parquet files
+        run: |
+          python scripts/download_nfl_data.py --dataset teams
+          python scripts/download_nfl_data.py --dataset players
+          python scripts/download_nfl_data.py --dataset schedules
+          python scripts/download_nfl_data.py --season 2026
+
+      - name: Sync 2026 data and current rosters to Neon PostgreSQL
+        run: python scripts/seed_db.py --season 2026
+
+      - name: Train 2015-2026 production models and sync upcoming predictions
+        run: python scripts/sync_upcoming_predictions.py
+
+      - name: Verify Neon database updates (read-only)
+        run: |
+          python - << 'EOF'
+          from sqlalchemy import text
+          from app.database import create_db_engine
+
+          engine = create_db_engine()
+          try:
+              with engine.connect() as conn:
+                  hist_games = conn.execute(
+                      text("SELECT COUNT(*) FROM games WHERE season BETWEEN 2015 AND 2025")
+                  ).scalar()
+                  g2026_completed = conn.execute(
+                      text("SELECT COUNT(*) FROM games WHERE season = 2026 AND home_score IS NOT NULL")
+                  ).scalar()
+                  g2026_upcoming = conn.execute(
+                      text("SELECT COUNT(*) FROM games WHERE season = 2026 AND home_score IS NULL")
+                  ).scalar()
+                  cr_row = conn.execute(
+                      text("SELECT season, MAX(week), COUNT(*) FROM current_rosters GROUP BY season ORDER BY season DESC LIMIT 1")
+                  ).fetchone()
+                  up_row = conn.execute(
+                      text("SELECT COUNT(*), MAX(updated_at) FROM ml_upcoming_predictions")
+                  ).fetchone()
+
+                  print(f"Historical games (2015-2025): {hist_games}")
+                  print(f"2026 games - completed: {g2026_completed}, upcoming: {g2026_upcoming}")
+                  print(f"Current rosters: {cr_row}")
+                  print(f"Upcoming predictions: count={up_row[0]}, updated_at={up_row[1]}")
+
+                  if not hist_games or hist_games == 0:
+                      raise SystemExit("Verification failed: 2015-2025 historical games missing.")
+                  if not g2026_completed and not g2026_upcoming:
+                      raise SystemExit("Verification failed: 2026 games missing.")
+          finally:
+              engine.dispose()
+          EOF
